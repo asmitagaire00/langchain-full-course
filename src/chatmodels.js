@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { HumanMessage, initChatModel } from "langchain";
+import { HumanMessage, initChatModel, SystemMessage } from "langchain";
 
 const llm = await initChatModel("gpt-oss-120b", {
   modelProvider: "cerebras",
@@ -19,8 +19,14 @@ const messages = [
   { role: "user", content: "what is javascript?" },
 ];
 
-const result = await llm.invoke([
-  new AIMessage("Hello! How can I help you today?"),
-  new HumanMessage("what is javascript?"),
+//calling an async to llm interface, llm.invoke sends request to large language model(passing directly to llm)
+const aiMessage = await llm.invoke([
+  new SystemMessage(`You're a helpful assistant respond the user only in English
+        RULES
+        - if the user provide or input a message which is not in English language,
+          say eg: sorry I don't understand this language`),
+
+  new HumanMessage("return an array of items in javascript, eg: potatoes"),
 ]);
-console.log("result", result?.content);
+
+console.log("aiMessage", aiMessage?.content);
