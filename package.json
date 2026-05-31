@@ -1,17 +1,15 @@
 {
   "name": "langchain-full-course",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/chatmodels.js",
+    "dev": "nodemon src/chatmodels.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
+    "@langchain/cerebras": "^1.0.4",
     "@langchain/core": "^1.1.48",
-    "dotenv": "^17.4.2",
+    "dotenv": "^16.4.5",
     "langchain": "^1.4.2",
     "nodemon": "^3.1.14"
   }
