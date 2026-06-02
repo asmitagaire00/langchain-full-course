@@ -1,4 +1,4 @@
-import { ChatPromptTemplate } from "@langchain/core/prompts";
+import { ChatPromptTemplate, PromptTemplate } from "@langchain/core/prompts";
 import "dotenv/config";
 import { HumanMessage, initChatModel, SystemMessage } from "langchain";
 
@@ -17,7 +17,15 @@ const prompt = ChatPromptTemplate.fromMessages([
   ],
 ]);
 
-const chain = prompt.pipe(llm);
+const prompt1 = PromptTemplate.fromTemplate(
+  "system",
+  `Summarize this chat history provided here.
+        
+        here's the chat history {chatHistory}
+        `,
+);
+
+const chain = prompt1.pipe(llm);
 
 const result = await chain.invoke({
   chatHistory: "user:hello, ai: how can I help you today?",
